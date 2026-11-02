@@ -115,6 +115,29 @@ body.menu-open .nav-menu{transform:none;visibility:visible}
 @keyframes glide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.mcard{height:44vh}}
 
+/* ── MOTION (video work) ── */
+.motion{padding:clamp(4rem,9vw,7.5rem) var(--gut) 0}
+.motion-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.reel{position:relative;height:min(78vh,780px);aspect-ratio:9/16;background:var(--soft);
+  box-shadow:0 24px 60px rgba(20,18,14,.16);overflow:hidden}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel-sound{position:absolute;right:.9rem;bottom:.9rem;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+  border:none;border-radius:100px;padding:.55rem 1rem;font-family:var(--sans);font-size:.6rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .25s}
+.reel-sound:hover{background:#fff}
+.motion-text{max-width:38ch;padding-bottom:.5rem}
+.motion-text .strip-title{margin-bottom:1.6rem}
+.motion-lead{font-size:1.02rem;line-height:1.75;color:var(--ink);margin-bottom:2.2rem}
+.credits{list-style:none;border-top:1px solid var(--line)}
+.credits li{display:flex;justify-content:space-between;gap:1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.credits span:first-child{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);padding-top:.15rem;white-space:nowrap}
+.credits span:last-child{text-align:right}
+@media(max-width:820px){
+  .motion-grid{grid-template-columns:1fr;align-items:start}
+  .reel{height:auto;width:min(100%,420px);margin:0 auto}
+  .motion-text{max-width:none}
+}
+
 /* expandable grid */
 .strip-grid-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1);padding:0 var(--gut)}
 .strip.open .strip-grid-wrap{grid-template-rows:1fr}
@@ -167,6 +190,7 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
 <nav id="nav">
   <a href="#top" class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'});return false">Maria Ermolina</a>
   <ul class="nav-links">
+    <li><a onclick="go('motion')">Motion</a></li>
     <li><a onclick="go('product')">Product</a></li>
     <li><a onclick="go('campaign')">Campaign</a></li>
     <li><a onclick="go('catalogue')">Catalogue</a></li>
@@ -175,6 +199,7 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
   <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-menu" id="navMenu">
+  <a onclick="go('motion')">Motion</a>
   <a onclick="go('product')">Product</a>
   <a onclick="go('campaign')">Campaign</a>
   <a onclick="go('catalogue')">Catalogue</a>
@@ -196,6 +221,26 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
 
 <!-- CAROUSELS -->
 <div class="flow">
+  <section class="motion" id="motion">
+    <div class="motion-grid">
+      <div class="reel">
+        <video id="reelVid" src="videos/showreel.mp4" poster="videos/showreel-poster.jpg"
+          muted autoplay loop playsinline preload="metadata" aria-label="AI fashion video — Maria Ermolina"></video>
+        <button class="reel-sound" id="reelSound" onclick="toggleReelSound()">Sound on</button>
+      </div>
+      <div class="motion-text">
+        <p class="eyebrow strip-eye">AI video · Editing · Colour</p>
+        <h2 class="strip-title">Motion</h2>
+        <p class="motion-lead">AI-generated fashion films for outdoor digital screens, retail displays and online banners — conceived, generated, cut and graded end to end.</p>
+        <ul class="credits">
+          <li><span>Role</span><span>Concept, AI generation, editing, colour</span></li>
+          <li><span>Format</span><span>9:16 vertical, 30 s</span></li>
+          <li><span>Tools</span><span>DaVinci Resolve, AI video</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="strip" id="product">
     <div class="strip-head">
       <div><p class="eyebrow strip-eye">Product photography</p><h2 class="strip-title">Product</h2></div>
@@ -232,7 +277,7 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
       <div class="contact-links">
         <a class="c-email" href="mailto:mary.ermolina@gmail.com">mary.ermolina@gmail.com</a>
         <a class="c-link" href="https://www.linkedin.com/in/maria-ermolina-31a6a296" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a>
-        <a class="c-link" href="https://youreditor.notion.site/Portfolio-28ea1d44723c800082b1d4b900226949" target="_blank" rel="noopener">Editing portfolio <span aria-hidden="true">→</span></a>
+        <a class="c-link" href="https://youreditor.notion.site/Portfolio-28ea1d44723c800082b1d4b900226949" target="_blank" rel="noopener">Earlier editing work <span aria-hidden="true">→</span></a>
       </div>
       <div>
         <label class="fl" for="fc-name">Your name</label>
@@ -344,6 +389,13 @@ document.addEventListener('error',e=>{const t=e.target;
     v.src=t.src.replace(/\.jpg$/,'.mp4'); t.replaceWith(v); v.play().catch(()=>{});
   }
 },true);
+
+/* motion reel — sound toggle */
+function toggleReelSound(){
+  const v=document.getElementById('reelVid'), b=document.getElementById('reelSound');
+  v.muted=!v.muted; if(!v.muted){ v.play().catch(()=>{}); }
+  b.textContent = v.muted ? 'Sound on' : 'Sound off';
+}
 
 /* nav */
 const navEl=document.getElementById('nav');
