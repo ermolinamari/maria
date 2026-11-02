@@ -118,7 +118,11 @@ body.menu-open .nav-menu{transform:none;visibility:visible}
 /* ── MOTION (video work) ── */
 .motion{scroll-margin-top:-2rem;padding:clamp(4rem,9vw,7.5rem) var(--gut) 0}
 .motion-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.reel{position:relative;height:min(78vh,780px);aspect-ratio:9/16;background:var(--soft);
+.reels{display:flex;gap:clamp(.8rem,1.6vw,1.4rem)}
+.reel-item{margin:0}
+.reel-cap{margin-top:.9rem;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);line-height:1.6}
+.reel-cap b{display:block;font-weight:500;color:var(--ink)}
+.reel{position:relative;height:min(70vh,680px);aspect-ratio:9/16;background:var(--soft);
   box-shadow:0 24px 60px rgba(20,18,14,.16);overflow:hidden}
 .reel video{width:100%;height:100%;object-fit:cover}
 .reel-sound{position:absolute;right:.9rem;bottom:.9rem;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
@@ -133,8 +137,11 @@ body.menu-open .nav-menu{transform:none;visibility:visible}
 .credits span:first-child{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);padding-top:.15rem;white-space:nowrap}
 .credits span:last-child{text-align:right}
 @media(max-width:820px){
+  .motion{scroll-margin-top:1rem}
   .motion-grid{grid-template-columns:1fr;align-items:start}
-  .reel{height:auto;width:min(100%,420px);margin:0 auto}
+  .reels{display:grid;grid-template-columns:1fr 1fr}
+  .reel{height:auto;width:100%}
+  .reel-sound{right:.5rem;bottom:.5rem;padding:.45rem .75rem;font-size:.55rem}
   .motion-text{max-width:none}
 }
 
@@ -250,18 +257,31 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
 
   <section class="motion" id="motion">
     <div class="motion-grid">
-      <div class="reel">
-        <video id="reelVid" src="videos/showreel.mp4" poster="videos/showreel-poster.jpg"
-          muted autoplay loop playsinline preload="metadata" aria-label="AI fashion video — Maria Ermolina"></video>
-        <button class="reel-sound" id="reelSound" onclick="toggleReelSound()">Sound on</button>
+      <div class="reels">
+        <figure class="reel-item">
+          <div class="reel">
+            <video src="videos/showreel.mp4" poster="videos/showreel-poster.jpg"
+              muted autoplay loop playsinline preload="metadata" aria-label="AI fashion video — Maria Ermolina"></video>
+            <button class="reel-sound" onclick="toggleReelSound(this)">Sound on</button>
+          </div>
+          <figcaption class="reel-cap"><b>Fashion</b>Outdoor &amp; retail screens · 30 s</figcaption>
+        </figure>
+        <figure class="reel-item">
+          <div class="reel">
+            <video src="videos/lip-gloss.mp4" poster="videos/lip-gloss-poster.jpg"
+              muted autoplay loop playsinline preload="metadata" aria-label="AI beauty video, lip gloss — Maria Ermolina"></video>
+            <button class="reel-sound" onclick="toggleReelSound(this)">Sound on</button>
+          </div>
+          <figcaption class="reel-cap"><b>Beauty</b>Lip gloss product film · 5 s</figcaption>
+        </figure>
       </div>
       <div class="motion-text">
         <p class="eyebrow strip-eye">AI video · Editing · Colour</p>
         <h2 class="strip-title">Motion</h2>
-        <p class="motion-lead">AI-generated fashion films for outdoor digital screens, retail displays and online banners — conceived, generated, cut and graded end to end.</p>
+        <p class="motion-lead">AI-generated fashion and beauty films for outdoor digital screens, retail displays and online banners — conceived, generated, cut and graded end to end.</p>
         <ul class="credits">
           <li><span>Role</span><span>Concept, AI generation, editing, colour</span></li>
-          <li><span>Format</span><span>9:16 vertical, 30 s</span></li>
+          <li><span>Format</span><span>9:16 vertical</span></li>
           <li><span>Tools</span><span>DaVinci Resolve, AI video</span></li>
         </ul>
       </div>
@@ -391,10 +411,13 @@ document.addEventListener('error',e=>{const t=e.target;
 },true);
 
 /* motion reel — sound toggle */
-function toggleReelSound(){
-  const v=document.getElementById('reelVid'), b=document.getElementById('reelSound');
-  v.muted=!v.muted; if(!v.muted){ v.play().catch(()=>{}); }
-  b.textContent = v.muted ? 'Sound on' : 'Sound off';
+function toggleReelSound(btn){
+  const v=btn.parentElement.querySelector('video');
+  const turnOn=v.muted;
+  document.querySelectorAll('.reel').forEach(r=>{               // only one reel plays sound at a time
+    r.querySelector('video').muted=true; r.querySelector('.reel-sound').textContent='Sound on';
+  });
+  if(turnOn){ v.muted=false; v.play().catch(()=>{}); btn.textContent='Sound off'; }
 }
 
 /* open a section straight from a link, e.g. …/maria/#motion */
