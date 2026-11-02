@@ -116,7 +116,7 @@ body.menu-open .nav-menu{transform:none;visibility:visible}
 @media(max-width:600px){.mcard{height:44vh}}
 
 /* ── MOTION (video work) ── */
-.motion{padding:clamp(4rem,9vw,7.5rem) var(--gut) 0}
+.motion{scroll-margin-top:-2rem;padding:clamp(4rem,9vw,7.5rem) var(--gut) 0}
 .motion-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .reel{position:relative;height:min(78vh,780px);aspect-ratio:9/16;background:var(--soft);
   box-shadow:0 24px 60px rgba(20,18,14,.16);overflow:hidden}
@@ -190,19 +190,19 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
 <nav id="nav">
   <a href="#top" class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'});return false">Maria Ermolina</a>
   <ul class="nav-links">
-    <li><a onclick="go('motion')">Motion</a></li>
     <li><a onclick="go('product')">Product</a></li>
     <li><a onclick="go('campaign')">Campaign</a></li>
     <li><a onclick="go('catalogue')">Catalogue</a></li>
+    <li><a onclick="go('motion')">Motion</a></li>
     <li><a onclick="goContact()">Contact</a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-menu" id="navMenu">
-  <a onclick="go('motion')">Motion</a>
   <a onclick="go('product')">Product</a>
   <a onclick="go('campaign')">Campaign</a>
   <a onclick="go('catalogue')">Catalogue</a>
+  <a onclick="go('motion')">Motion</a>
   <a onclick="goContact()">Contact</a>
 </div>
 
@@ -221,26 +221,6 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
 
 <!-- CAROUSELS -->
 <div class="flow">
-  <section class="motion" id="motion">
-    <div class="motion-grid">
-      <div class="reel">
-        <video id="reelVid" src="videos/showreel.mp4" poster="videos/showreel-poster.jpg"
-          muted autoplay loop playsinline preload="metadata" aria-label="AI fashion video — Maria Ermolina"></video>
-        <button class="reel-sound" id="reelSound" onclick="toggleReelSound()">Sound on</button>
-      </div>
-      <div class="motion-text">
-        <p class="eyebrow strip-eye">AI video · Editing · Colour</p>
-        <h2 class="strip-title">Motion</h2>
-        <p class="motion-lead">AI-generated fashion films for outdoor digital screens, retail displays and online banners — conceived, generated, cut and graded end to end.</p>
-        <ul class="credits">
-          <li><span>Role</span><span>Concept, AI generation, editing, colour</span></li>
-          <li><span>Format</span><span>9:16 vertical, 30 s</span></li>
-          <li><span>Tools</span><span>DaVinci Resolve, AI video</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="strip" id="product">
     <div class="strip-head">
       <div><p class="eyebrow strip-eye">Product photography</p><h2 class="strip-title">Product</h2></div>
@@ -266,6 +246,26 @@ footer{margin-top:clamp(4rem,8vw,7rem);padding:clamp(2.5rem,5vw,3.5rem) var(--gu
     </div>
     <div class="marquee" data-dir="1"><div class="marquee-track" id="row-catalogue"></div></div>
     <div class="strip-grid-wrap"><div class="strip-grid-inner"><div class="strip-grid" id="grid-catalogue"></div></div></div>
+  </section>
+
+  <section class="motion" id="motion">
+    <div class="motion-grid">
+      <div class="reel">
+        <video id="reelVid" src="videos/showreel.mp4" poster="videos/showreel-poster.jpg"
+          muted autoplay loop playsinline preload="metadata" aria-label="AI fashion video — Maria Ermolina"></video>
+        <button class="reel-sound" id="reelSound" onclick="toggleReelSound()">Sound on</button>
+      </div>
+      <div class="motion-text">
+        <p class="eyebrow strip-eye">AI video · Editing · Colour</p>
+        <h2 class="strip-title">Motion</h2>
+        <p class="motion-lead">AI-generated fashion films for outdoor digital screens, retail displays and online banners — conceived, generated, cut and graded end to end.</p>
+        <ul class="credits">
+          <li><span>Role</span><span>Concept, AI generation, editing, colour</span></li>
+          <li><span>Format</span><span>9:16 vertical, 30 s</span></li>
+          <li><span>Tools</span><span>DaVinci Resolve, AI video</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
@@ -395,6 +395,12 @@ function toggleReelSound(){
   const v=document.getElementById('reelVid'), b=document.getElementById('reelSound');
   v.muted=!v.muted; if(!v.muted){ v.play().catch(()=>{}); }
   b.textContent = v.muted ? 'Sound on' : 'Sound off';
+}
+
+/* open a section straight from a link, e.g. …/maria/#motion */
+if(location.hash.length>1){
+  const t=document.getElementById(location.hash.slice(1));
+  if(t){ const jump=()=>t.scrollIntoView({block:'start'}); jump(); setTimeout(jump,400); window.addEventListener('load',jump); }
 }
 
 /* nav */
